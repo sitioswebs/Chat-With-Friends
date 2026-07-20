@@ -1,0 +1,182 @@
+*,
+*::before,
+*::after{
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.hero{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 100vh;
+    background-color: black;
+    overflow: hidden;
+}
+.hero__text{
+    width: 540px;
+    margin-bottom: 300px;
+    margin-left: 30px;
+    z-index: 1;
+    text-shadow: 5px 5px 8px rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 50px;
+    font-family: 'JetBrains Mono', monospace;
+    border-right: 5px solid;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: typing 10s steps(18) infinite, blink 0.7s step-end infinite;
+}
+
+.hero__link{
+    position: absolute;
+    margin-right: 110px;
+}
+
+.hero__button{
+    box-shadow: 0 0 15px rgba(214, 247, 247, 0.8);
+    text-align: center;
+    position: absolute;
+    margin-top: 30px;
+    border: 2px;
+    border-radius: 4px;
+    background-color: rgba(20, 20, 20, 0.8);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;;
+    width: 140px;
+    height: 50px;
+    padding: 12px 0;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 1;
+    animation: bounce 3s linear infinite;
+    animation-delay: 2s;
+}
+
+.hero__container{
+    position: absolute;
+    right: 50%;
+    left: 30%;
+    animation: moveShape 18s cubic-bezier(0.445, 0.05, 0.55, 0.95) infinite
+        alternate;
+}
+
+.hero__blob{
+    margin-top: 10px;
+    width: 500px;
+    aspect-ratio: 1/1;
+    background: linear-gradient(
+        rgba(20, 200, 240, 0.5) 0%,
+        rgba(40, 120, 220, 0.8) 40%,
+        rgba(130, 30, 250, 0.8) 100%
+    );
+    border-radius: 30% 70% 70% 30% / 30% 40% 70% 70%;
+    filter: blur(50px);
+    animation: changeShape 6s linear infinite, rotateShape 12s linear infinite;
+}
+
+@keyframes bounce{
+    0%,
+    100%{
+        height: 50px;
+        width: 140px;
+    }
+    5%{
+        height: 60px;
+        width: 150px;
+    }
+    10%{
+        height: 50px;
+        width: 140px;
+    }
+}
+
+@keyframes typing {
+    0% { width: 0; }
+    15% { width: 540px; }
+    99.9% { width: 540px; }
+    100% { width: 0; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent;}
+}
+
+@keyframes rotateShape{
+    0%{
+        transform: rotate(0deg);
+    }
+    100%{
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes moveShape{
+    0%,
+    100%{
+        transform: translate(20%, 0);
+    }
+    20%{
+        transform: translate(55%, vh);
+    }
+    40%{
+        transform: translate(95%, vh);
+    }
+    60%{
+        transform: translate(55%, vh);
+    }
+    80%{
+        transform: translate(20%, vh);
+    }
+}
+
+@keyframes changeShape{
+    0%,
+    100%{
+        border-radius: 30% 70% 70% 30% / 30% 40% 70% 70%;
+    }
+    20%{
+        border-radius: 40% 65% 50% 50% / 40% 35% 35% 65%;
+    }
+    40%{
+        border-radius: 35% 65% 65% 35% / 65% 50% 50% 25%;
+    }
+    60%{
+        border-radius: 40% 65% 50% 50% / 30% 30% 70% 75%;
+    }
+    80%{
+        border-radius: 40% 60% 40% 60% / 50% 50% 50% 60%;
+    }
+}
+
+@media (max-width: 1000px) {
+    .blob{
+        width: 300px;
+    }
+    
+    @keyframes moveShape{
+    0%,
+    100%{
+        transform: translate(20%, 0);
+    }
+    20%{
+        transform: translate(45%, vh);
+    }
+    40%{
+        transform: translate(75%, vh);
+    }
+    60%{
+        transform: translate(45%, vh);
+    }
+    80%{
+        transform: translate(20%, vh);
+    }
+    }
+}
+
+@media (max-width: 600px) {
+    .blob{
+        width: 250px;
+    }
+}
